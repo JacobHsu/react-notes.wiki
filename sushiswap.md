@@ -1,21 +1,37 @@
 # swap
 
+currencies
 ```
+import {  useDerivedSwapInfo, } from 'app/state/swap/hooks'
   const {  currencies, } = useDerivedSwapInfo()
+
+  <SwapAssetPanel
+    currency={currencies[Field.INPUT]}
 ```
 
 sushiswap-interface/src/state/swap/hooks.ts
 
+useDerivedSwapInfo
 ```
 import { useCurrency } from 'app/hooks/Tokens'
+export function useDerivedSwapInfo(): {
   const inputCurrency = useCurrency(inputCurrencyId)
+
+  const currencies: { [field in Field]?: Currency } = {
+    [Field.INPUT]: inputCurrency ?? undefined,
+    [Field.OUTPUT]: outputCurrency ?? undefined,
+  }
+
+  return {
+    currencies,
 ```
 
-hooks/Tokens.ts
+src/hooks/Tokens.ts
 
 ```
+export function useCurrency(
   const token = useToken(useNative ? undefined : currencyId)
-  return useNative ? native : token
+  return token
 
 export function useToken(
    const tokens = useAllTokens()
@@ -28,7 +44,7 @@ export function useAllTokens(): { [address: string]: Token } {
 }
 ```
 
-app/state/lists/hooks
+src/state/lists/hooks
 
 ```
 export function useCombinedActiveList(): TokenAddressMap {
